@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Ahmed web</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(270deg, #0f2027, #203a43, #2c5364);
+      background-size: 600% 600%;
+      animation: gradientBG 15s ease infinite;
+      color: #fff;
+      text-align: center;
+      padding-bottom: 150px;
+    }
+    @keyframes gradientBG {
+      0% {background-position:0% 50%}
+      50% {background-position:100% 50%}
+      100% {background-position:0% 50%}
+    }
+    header {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      padding: 15px;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.5);
+    }
+    header a { color:#fff; margin:0 15px; text-decoration:none; }
+    header a:hover { color:#00c6ff; }
+    .members, .chat { margin:20px auto; width:80%; background:rgba(255,255,255,0.1); padding:15px; border-radius:10px; }
+    .chat-messages { max-height:200px; overflow-y:auto; text-align:left; }
+    .chat-messages p { background:rgba(255,255,255,0.2); padding:5px; border-radius:5px; }
+    .clear-btn { background:#e74c3c; color:#fff; font-weight:bold; cursor:pointer; border:none; border-radius:8px; padding:10px; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <h1>Ahmed web</h1>
+  <p>مرحب بكم في موقع احمد ويب</p>
+
+  <!-- قائمة الأعضاء -->
+  <div class="members">
+    <h2>الأعضاء المسجلين</h2>
+    <ul id="membersList"></ul>
+  </div>
+
+  <!-- الدردشة العامة -->
+  <div class="chat">
+    <h2>الدردشة العامة</h2>
+    <div class="chat-messages" id="chatMessages"></div>
+    <input type="text" id="chatInput" placeholder="اكتب رسالة">
+    <button onclick="sendMessage()">إرسال</button>
+    <button class="clear-btn" onclick="clearMessages()">مسح الرسائل</button>
+  </div>
+
+  <!-- الهيدر تحت -->
+  <header>
+    <a href="index.html">home</a>
+    <a href="car.html">car</a>
+    <a href="about.html">about</a>
+    <a href="plane.html">plane</a>
+    <a href="login.html">login</a>
+  </header>
+
+  <script>
+    // عرض الأعضاء
+    function showMembers() {
+      let members = JSON.parse(localStorage.getItem("members")) || [];
+      const list = document.getElementById("membersList");
+      list.innerHTML = "";
+      members.forEach(m => {
+        let li = document.createElement("li");
+        li.textContent = m.username;
+        list.appendChild(li);
+      });
+    }
+
+    // إرسال رسالة في الدردشة
+    function sendMessage() {
+      const msg = document.getElementById("chatInput").value;
+      if (!msg) return;
+      let messages = JSON.parse(localStorage.getItem("chat")) || [];
+      messages.push(msg);
+      localStorage.setItem("chat", JSON.stringify(messages));
+      document.getElementById("chatInput").value = "";
+      showMessages();
+    }
+
+    // عرض الرسائل
+    function showMessages() {
+      let messages = JSON.parse(localStorage.getItem("chat")) || [];
+      const chatBox = document.getElementById("chatMessages");
+      chatBox.innerHTML = "";
+      messages.forEach(m => {
+        let p = document.createElement("p");
+        p.textContent = m;
+        chatBox.appendChild(p);
+      });
+    }
+
+    // مسح جميع الرسائل
+    function clearMessages() {
+      localStorage.removeItem("chat");
+      document.getElementById("chatMessages").innerHTML = "";
+      alert("🗑️ تم مسح جميع الرسائل من الدردشة العامة");
+    }
+
+    // تحميل البيانات عند فتح الصفحة
+    window.onload = function() {
+      showMembers();
+      showMessages();
+    };
+  </script>
+</body>
+</html>
+

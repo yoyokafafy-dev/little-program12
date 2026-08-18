@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة الباص</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(#87CEEB, #ffffff);
+  }
+
+  .road {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    background-color: #333;
+    border-top: 5px solid #a89c9c;
+    border-bottom: 5px dashed #f8f6f6;
+  }
+
+  .bus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;   /* أكبر من العربية */
+    height: 90px;   /* أطول */
+    background-color: yellow;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    transition: transform 0.1s linear;
+  }
+
+  /* شبابيك الباص */
+  .window {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 40px;
+    height: 40px;
+    background-color: #3498db;
+    border-radius: 5px;
+  }
+  .window:nth-child(2) { left: 60px; }
+  .window:nth-child(3) { left: 110px; }
+  .window:nth-child(4) { left: 160px; }
+
+  /* العجلات */
+  .wheel {
+    position: absolute;
+    bottom: -25px;
+    width: 40px;
+    height: 40px;
+    background-color: #000;
+    border-radius: 50%;
+    border: 3px solid #555;
+    animation: spin 1s linear infinite;
+  }
+  .wheel-back { left: 20px; }
+  .wheel-front { right: 20px; }
+
+  @keyframes spin {
+    100% { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+  <div class="road"></div>
+  <div class="bus" id="bus">
+    <div class="window"></div>
+    <div class="window"></div>
+    <div class="window"></div>
+    <div class="window"></div>
+    <div class="wheel wheel-back"></div>
+    <div class="wheel wheel-front"></div>
+  </div>
+
+  <script>
+    const bus = document.getElementById("bus");
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 2;
+    let speed = 15;
+    let gameRunning = true;
+
+    document.addEventListener("keydown", (e) => {
+      switch (e.key.toLowerCase()) {
+        case "w": if (gameRunning) y -= speed; break; // لأعلى
+        case "s": if (gameRunning) y += speed; break; // لأسفل
+        case "a": if (gameRunning) x -= speed; break; // لليسار
+        case "d": if (gameRunning) x += speed; break; // لليمين
+        case "f7": gameRunning = false; alert("⛔ اللعبة توقفت!"); break;
+        case "f10": gameRunning = true; alert("✅ اللعبة اشتغلت تاني!"); break;
+      }
+
+      bus.style.left = x + "px";
+      bus.style.top = y + "px";
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة الطيارة</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(#87CEEB, #ffffff);
+  }
+
+  .sky {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#87CEEB, #ffffff);
+  }
+
+  .plane {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 40px;
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    transition: transform 0.1s linear;
+  }
+
+  .wing {
+    position: absolute;
+    top: 10px;
+    left: -30px;
+    width: 180px;
+    height: 10px;
+    background-color: #3498db;
+    border-radius: 5px;
+  }
+</style>
+</head>
+<body>
+  <div class="sky"></div>
+  <div class="plane" id="plane">
+    <div class="wing"></div>
+  </div>
+
+  <script>
+    const plane = document.getElementById("plane");
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 2;
+    let speed = 10;
+    let gameRunning = true;
+
+    document.addEventListener("keydown", (e) => {
+      switch (e.key.toLowerCase()) {
+        case "w": if (gameRunning) y -= speed; break; // لأعلى
+        case "s": if (gameRunning) y += speed; break; // لأسفل
+        case "a": if (gameRunning) x -= speed; break; // لليسار
+        case "d": if (gameRunning) x += speed; break; // لليمين
+        case "f7": gameRunning = false; alert("⛔ اللعبة توقفت!"); break;
+        case "f10": gameRunning = true; alert("✅ اللعبة اشتغلت تاني!"); break;
+      }
+
+      plane.style.left = x + "px";
+      plane.style.top = y + "px";
+    });
+  </script>
+</body>
+</html>
+

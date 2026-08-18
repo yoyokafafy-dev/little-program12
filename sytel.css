@@ -1,0 +1,173 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #1abc9c, #3498db);
+    color: #fff;
+    text-align: center;
+}
+div {
+    position: fixed;
+    top: 0; /* خلي الروابط تحت */
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.7);
+    padding: 15px;
+    text-align: center;
+}
+
+div a {
+    margin: 0 20px;
+    text-decoration: none;
+    color: #f1c40f;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+div a:hover {
+    color: #e74c3c;
+}
+.little {
+    font-size: 80px;
+    font-weight: bold;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #1abc9c; }
+    to { text-shadow: 0 0 20px #fff, 0 0 40px #e74c3c; }
+}
+p {
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    border-radius: 10px;
+    margin: 10px auto;
+    width: 60%;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+/* خلفية متدرجة متحركة */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(270deg, #0f2027, #203a43, #2c5364);
+  background-size: 600% 600%;
+  animation: gradientBG 15s ease infinite;
+  color: #fff;
+}
+
+/* حركة الخلفية */
+@keyframes gradientBG {
+  0% {background-position:0% 50%}
+  50% {background-position:100% 50%}
+  100% {background-position:0% 50%}
+}
+
+/* الهيدر */
+header {
+  position: fixed;
+  right: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+/* روابط القائمة */
+header a {
+  color: #fff;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: bold;
+  transition: color 0.3s, transform 0.3s;
+}
+header a:hover {
+  color: #00c6ff;
+  transform: scale(1.1);
+}
+
+/* زرار بيانات المستخدم */
+.user-menu {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.user-avatar {
+  width: 45px;
+  height: 45px;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  margin-left: 10px;
+  box-shadow: 0 0 15px rgba(0,198,255,0.7);
+  transition: transform 0.3s;
+}
+.user-avatar:hover {
+  transform: rotate(10deg) scale(1.1);
+}
+
+/* القائمة المنسدلة */
+.dropdown {
+  display: none;
+  position: absolute;
+  bottom: 70px;
+  right: 20px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  color: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  width: 280px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+.dropdown input {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+.dropdown button {
+  margin-top: 12px;
+  padding: 12px;
+  width: 100%;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.dropdown button:hover {
+  transform: scale(1.05);
+}
+
+/* القائمة المنسدلة */
+.dropdown {
+  display: none;
+  position: fixed;   /* نخليها ثابتة */
+  bottom: 70px;      /* تظهر فوق الروابط اللي تحت */
+  right: 20px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(15px);
+  color: #fff;
+  border-radius: 15px;
+  padding: 20px;
+  width: 280px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+

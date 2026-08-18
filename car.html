@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة العربية</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: linear-gradient(#87CEEB, #ffffff);
+  }
+
+  .road {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    background-color: #333;
+    border-top: 5px solid #a89c9c;
+    border-bottom: 5px dashed #f8f6f6;
+  }
+
+  .car {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 60px;
+    background-color: red;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    transition: transform 0.1s linear;
+  }
+
+  /* العجلات */
+  .wheel {
+    position: absolute;
+    bottom: -20px;
+    width: 30px;
+    height: 30px;
+    background-color: #000;
+    border-radius: 50%;
+    border: 3px solid #555;
+    animation: spin 1s linear infinite;
+  }
+  .wheel-back { left: 10px; }
+  .wheel-front { right: 10px; }
+
+  @keyframes spin {
+    100% { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+  <div class="road"></div>
+  <div class="car" id="car">
+    <div class="wheel wheel-back"></div>
+    <div class="wheel wheel-front"></div>
+  </div>
+
+  <script>
+    const car = document.getElementById("car");
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 2;
+    let speed = 20;
+    let gameRunning = true;
+
+    document.addEventListener("keydown", (e) => {
+      switch (e.key.toLowerCase()) {
+        case "w": if (gameRunning) y -= speed; break; // لأعلى
+        case "s": if (gameRunning) y += speed; break; // لأسفل
+        case "a": if (gameRunning) x -= speed; break; // لليسار
+        case "d": if (gameRunning) x += speed; break; // لليمين
+        case "f7": gameRunning = false; alert("⛔ اللعبة توقفت!"); break;
+        case "f10": gameRunning = true; alert("✅ اللعبة اشتغلت تاني!"); break;
+      }
+      
+
+      car.style.left = x + "px";
+      car.style.top = y + "px";
+    });
+  </script>
+</body>
+</html>
+

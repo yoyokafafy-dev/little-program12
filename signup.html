@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>إنشاء حساب جديد</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(270deg, #0f2027, #203a43, #2c5364);
+      background-size: 600% 600%;
+      animation: gradientBG 15s ease infinite;
+      color: #fff;
+      text-align: center;
+      padding-top: 100px;
+    }
+    @keyframes gradientBG {
+      0% {background-position:0% 50%}
+      50% {background-position:100% 50%}
+      100% {background-position:0% 50%}
+    }
+    .signup-box {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 15px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    }
+    .signup-box input, .signup-box button {
+      width: 100%;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+    .signup-box button {
+      background: linear-gradient(135deg,#00c6ff,#0072ff);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .signup-box button:hover {
+      transform: scale(1.05);
+    }
+    a { color:#f1c40f; text-decoration:none; }
+    a:hover { color:#e74c3c; }
+  </style>
+</head>
+<body>
+  <h1>إنشاء حساب جديد</h1>
+  <div class="signup-box">
+    <input type="text" id="username" placeholder="الاسم">
+    <input type="password" id="password" placeholder="كلمة المرور">
+    <button onclick="signup()">إنشاء حساب</button>
+    <div>
+      <a href="login.html">لديك حساب بالفعل؟ سجل الدخول هنا</a>
+    </div>
+  </div>
+
+  <script>
+    function signup() {
+      const name = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      if (!name || !pass) {
+        alert("⚠️ لازم تدخل اسم وكلمة مرور");
+        return;
+      }
+
+      // جلب الأعضاء الحاليين أو إنشاء قائمة جديدة
+      let members = JSON.parse(localStorage.getItem("members")) || [];
+
+      // إضافة العضو الجديد
+      members.push({username: name, password: pass});
+      localStorage.setItem("members", JSON.stringify(members));
+
+      alert("🤖 مبرمج: تم إنشاء الحساب وإضافته لقائمة الأعضاء!");
+      // تحويل لصفحة تسجيل الدخول
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
+
